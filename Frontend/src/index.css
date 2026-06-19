@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@layer base {
+  :root {
+    --color-bg: #f5f3ef;
+    --color-bg-secondary: #ece8e1;
+    --color-card: #ffffff;
+    --color-border: #d8d2c8;
+    --color-accent: #a56a43;
+    --color-accent-hover: #8f5a38;
+    --color-text: #222222;
+    --color-text-secondary: #666666;
+
+    --shadow-soft: 0 1px 3px rgba(34, 34, 34, 0.04);
+    --shadow-md: 0 8px 24px rgba(34, 34, 34, 0.08);
+    --shadow-card: 0 4px 20px rgba(34, 34, 34, 0.06);
+    --shadow-glow: 0 0 0 4px rgba(165, 106, 67, 0.15);
+  }
+
+  .dark {
+    --color-bg: #121212;
+    --color-bg-secondary: #1a1a1a;
+    --color-card: #222222;
+    --color-border: #2f2f2f;
+    --color-accent: #c08457;
+    --color-accent-hover: #d49a6e;
+    --color-text: #f5f5f5;
+    --color-text-secondary: #b0b0b0;
+
+    --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 0 4px rgba(192, 132, 87, 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen font-sans antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer components {
+  .glass-nav {
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .dark .glass-nav {
+    background-color: rgba(26, 26, 26, 0.8);
+  }
+
+  .card-surface {
+    @apply rounded-xl border;
+    border-color: var(--color-border);
+    background-color: var(--color-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300;
+    background-color: var(--color-accent);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-accent-hover);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all duration-300;
+
+    border-color: var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-all duration-300;
+
+    border-color: #a05252;
+    background-color: rgba(160, 82, 82, 0.1);
+    color: #a05252;
+  }
+
+  .btn-danger:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-300;
+
+    color: var(--color-text-secondary);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border px-4 py-3 text-sm transition-all duration-300;
+
+    border-color: var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .input-field::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 pb-16 pt-24 sm:px-6 lg:px-8;
+  }
+
+  .skeleton {
+    @apply rounded-xl;
+    animation: shimmer 1.8s infinite;
+    background: linear-gradient(
+            90deg,
+            var(--color-bg-secondary) 25%,
+            var(--color-border) 50%,
+            var(--color-bg-secondary) 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  .theme-toggle {
+    @apply relative flex h-9 w-[4.5rem] cursor-pointer items-center rounded-full p-1 transition-all duration-300;
+
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-secondary);
+  }
+
+  .theme-toggle-thumb {
+    @apply absolute flex h-7 w-7 items-center justify-center rounded-full text-xs transition-all duration-300;
+
+    background-color: var(--color-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .category-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300;
+
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-text-secondary);
+  }
+
+  .category-pill:hover {
+    color: var(--color-text);
+  }
+
+  .category-pill-active {
+    background-color: rgba(165, 106, 67, 0.1);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
