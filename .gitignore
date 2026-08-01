@@ -1,107 +1,45 @@
-# ======================================
-# Maven
-# ======================================
+# =========================
+# Backend
+# =========================
+Backend/target/
+Backend/src/main/resources/application.properties
+Backend/src/main/resources/application-local.properties
+Backend/src/main/resources/application-dev.properties
+Backend/src/main/resources/application-prod.properties
+
+# =========================
+# Frontend
+# =========================
+Frontend/node_modules/
+Frontend/dist/
+Frontend/build/
+Frontend/.env
+Frontend/.env.*
+
+# =========================
+# Root
+# =========================
 target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
 
-# Maven Wrapper
-.mvn/wrapper/maven-wrapper.jar
+# =========================
+# IDE
+# =========================
+.idea/
+.vscode/
+*.iml
 
-# ======================================
+# =========================
 # Java
-# ======================================
+# =========================
 *.class
 *.jar
 *.war
 *.ear
-*.zip
-*.tar.gz
-*.rar
-hs_err_pid*
-replay_pid*
-
-# ======================================
-# Spring Boot
-# ======================================
-src/main/resources/application.properties
-src/main/resources/application-local.properties
-src/main/resources/application-dev.properties
-src/main/resources/application-prod.properties
-
-# Log files
 *.log
-logs/
-log/
 
-# ======================================
-# IntelliJ IDEA
-# ======================================
-.idea/
-*.iml
-out/
-
-# ======================================
-# Eclipse
-# ======================================
-.project
-.classpath
-.settings/
-bin/
-
-# ======================================
-# VS Code
-# ======================================
-.vscode/
-
-# ======================================
-# NetBeans
-# ======================================
-nbproject/private/
-build/
-nbbuild/
-dist/
-nbdist/
-
-# ======================================
-# OS Files
-# ======================================
+# =========================
+# OS
+# =========================
 .DS_Store
 Thumbs.db
 Desktop.ini
-
-# ======================================
-# Environment Variables
-# ======================================
-.env
-.env.*
-!.env.example
-
-# ======================================
-# Temporary Files
-# ======================================
-*.tmp
-*.temp
-*.swp
-*.swo
-*.bak
-
-# ======================================
-# Node.js / React (if frontend exists)
-# ======================================
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-dist/
-coverage/
-
-# ======================================
-# Misc
-# ======================================
-*.orig
